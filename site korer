@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kora Tech — Smart Telematics for Every Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0B1929;--navy-mid:#112238;--navy-lt:#1A344F;--navy-bdr:#1E3D5C;
+      --gold:#C9A84C;--gold-lt:#E2C478;--gold-pale:rgba(201,168,76,0.12);
+      --slate:#4A7FA5;--ivory:#F5F0E8;
+      --text-lt:#7A9AB8;--text-md:#3A5470;--white:#FFFFFF;
+      --f-serif:'DM Serif Display',Georgia,serif;
+      --f-sans:'DM Sans',system-ui,sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--f-sans);background:var(--navy);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;height:66px;background:rgba(11,25,41,0.95);backdrop-filter:blur(18px);border-bottom:1px solid rgba(201,168,76,0.14)}
+    .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+    .logo-mark{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative}
+    .logo-inner-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);z-index:1;position:relative}
+    .logo-mark::after{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);animation:ping 2.2s ease-in-out infinite}
+    @keyframes ping{0%{transform:scale(1);opacity:.8}70%{transform:scale(2.6);opacity:0}100%{transform:scale(1);opacity:0}}
+    .logo-text{font-size:1.15rem;font-weight:600;letter-spacing:.06em;color:var(--white)}
+    .logo-text span{color:var(--gold)}
+    nav ul{display:flex;gap:2.2rem;list-style:none}
+    nav ul a{font-size:.82rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text-lt);text-decoration:none;transition:color .2s}
+    nav ul a:hover{color:var(--gold)}
+    .nav-book{font-size:.82rem;font-weight:600;letter-spacing:.06em;padding:9px 20px;border-radius:4px;border:1.5px solid var(--gold);color:var(--gold);text-decoration:none;transition:background .2s,color .2s}
+    .nav-book:hover{background:var(--gold);color:var(--navy)}
+
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:120px 6vw 80px;background:radial-gradient(ellipse 120% 100% at 50% 0%,#142840 0%,var(--navy) 70%)}
+    #hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+    .hero-inner{position:relative;z-index:2;text-align:center;max-width:860px}
+    .hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:2.2rem}
+    .hero-tag::before,.hero-tag::after{content:'';display:block;width:24px;height:1px;background:var(--gold);opacity:.5}
+    .hero-headline{font-family:var(--f-serif);font-size:clamp(3rem,6.5vw,5.8rem);line-height:1.06;color:var(--white);margin-bottom:1.6rem}
+    .hero-headline em{font-style:italic;color:var(--gold-lt)}
+    .hero-sub{font-size:1.05rem;font-weight:300;line-height:1.8;color:var(--text-lt);max-width:560px;margin:0 auto 3rem}
+    .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+    .btn-gold{display:inline-block;padding:14px 36px;border-radius:4px;font-size:.9rem;font-weight:600;letter-spacing:.04em;background:var(--gold);color:var(--navy);text-decoration:none;transition:background .2s,transform .15s}
+    .btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px)}
+    .btn-ghost{display:inline-block;padding:14px 36px;border-radius:4px;font-size:.9rem;font-weight:500;background:transparent;color:var(--text-lt);text-decoration:none;border:1.5px solid var(--navy-bdr);transition:border-color .2s,color .2s}
+    .btn-ghost:hover{border-color:var(--text-lt);color:var(--white)}
+    .hero-domains{display:flex;justify-content:center;margin-top:5rem;padding-top:3rem;border-top:1px solid var(--navy-bdr)}
+    .hero-domain{flex:1;max-width:220px;text-align:center;padding:0 2rem;border-right:1px solid var(--navy-bdr)}
+    .hero-domain:last-child{border-right:none}
+    .domain-icon{width:44px;height:44px;margin:0 auto 1rem;border:1px solid rgba(201,168,76,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold-pale)}
+    .domain-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .domain-label{font-family:var(--f-serif);font-size:1.1rem;color:var(--white);margin-bottom:.3rem}
+    .domain-sub{font-size:.78rem;color:var(--text-lt);line-height:1.5}
+
+    .section{padding:100px 6vw}
+    .sec-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1rem}
+    .sec-title{font-family:var(--f-serif);font-size:clamp(2rem,3.5vw,2.9rem);line-height:1.15;color:var(--white);margin-bottom:1.2rem}
+    .sec-body{font-size:.97rem;line-height:1.8;color:var(--text-lt);max-width:520px}
+
+    .partners{padding:40px 6vw;background:var(--navy-mid);border-top:1px solid var(--navy-bdr);border-bottom:1px solid var(--navy-bdr)}
+    .partners-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:center}
+    .partners-label{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-lt);white-space:nowrap}
+    .partners-divider{width:1px;height:32px;background:var(--navy-bdr)}
+    .partners-logos{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap;justify-content:center}
+    .partner-badge{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 12px;border:1px solid var(--navy-bdr);border-radius:4px;background:rgba(255,255,255,.03);transition:border-color .2s}
+    .partner-badge:hover{border-color:rgba(201,168,76,.35)}
+    .pbadge-icon{width:30px;height:30px;border-radius:4px;background:var(--gold-pale);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .pbadge-icon svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .pbadge-name{font-size:.8rem;font-weight:600;color:var(--white);letter-spacing:.03em}
+    .pbadge-role{font-size:.64rem;color:var(--text-lt);letter-spacing:.04em}
+
+    #domains{background:var(--navy)}
+    .domains-header{text-align:center;max-width:640px;margin:0 auto 5rem}
+    .domains-header .sec-body{margin:0 auto;text-align:center}
+    .domains-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:1200px;margin:0 auto;background:var(--navy-bdr);border-radius:12px;overflow:hidden}
+    .domain-card{background:var(--navy-mid);padding:3rem 2.4rem;transition:background .25s;position:relative;overflow:hidden}
+    .domain-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .3s}
+    .domain-card:hover::before{transform:scaleX(1)}
+    .domain-card:hover{background:var(--navy-lt)}
+    .dc-icon{width:52px;height:52px;border-radius:10px;margin-bottom:1.8rem;background:var(--gold-pale);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center}
+    .dc-icon svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .domain-card h3{font-family:var(--f-serif);font-size:1.5rem;color:var(--white);margin-bottom:.9rem;line-height:1.2}
+    .domain-card p{font-size:.9rem;line-height:1.75;color:var(--text-lt);margin-bottom:1.5rem}
+    .dc-features{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+    .dc-features li{display:flex;align-items:center;gap:9px;font-size:.83rem;color:var(--text-lt)}
+    .dc-features li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;opacity:.7}
+
+    #how{background:var(--navy-mid);border-top:1px solid var(--navy-bdr);border-bottom:1px solid var(--navy-bdr)}
+    .how-inner{max-width:1100px;margin:0 auto}
+    .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:4rem;background:var(--navy-bdr);border-radius:10px;overflow:hidden}
+    .how-step{background:var(--navy-mid);padding:2.4rem 2rem;transition:background .25s}
+    .how-step:hover{background:var(--navy-lt)}
+    .step-n{font-family:var(--f-serif);font-size:2.5rem;color:rgba(201,168,76,.15);line-height:1;margin-bottom:1rem}
+    .how-step h4{font-size:.95rem;font-weight:600;color:var(--white);margin-bottom:.6rem;line-height:1.3}
+    .how-step p{font-size:.84rem;line-height:1.7;color:var(--text-lt)}
+
+    #coverage{background:var(--navy)}
+    .coverage-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.35fr;gap:6rem;align-items:center}
+    .map-wrap{border-radius:12px;overflow:hidden;border:1px solid var(--navy-bdr);aspect-ratio:1.15;background:var(--navy-mid)}
+    #map-canvas{width:100%;height:100%}
+    .map-legend{margin-top:2rem;display:flex;flex-direction:column;gap:.7rem}
+    .legend-item{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--text-lt)}
+    .legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .legend-dot.hq{background:var(--gold);box-shadow:0 0 8px rgba(201,168,76,.6)}
+    .legend-dot.ops{background:var(--slate);box-shadow:0 0 6px rgba(74,127,165,.5)}
+
+    #booking{background:linear-gradient(160deg,var(--navy-lt) 0%,var(--navy-mid) 100%);border-top:1px solid var(--navy-bdr)}
+    .booking-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
+    .booking-info{padding-top:1rem}
+    .booking-note{margin-top:2rem;padding:1.2rem 1.5rem;background:var(--gold-pale);border-left:2px solid var(--gold);border-radius:0 6px 6px 0}
+    .booking-note strong{color:var(--gold-lt);display:block;margin-bottom:.3rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+    .booking-note p{font-size:.85rem;line-height:1.6;color:var(--text-lt)}
+    .calendly-embed{background:var(--navy);border:1px solid var(--navy-bdr);border-radius:10px;overflow:hidden;padding:2.5rem 2rem}
+    .cal-section-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-lt);margin-bottom:1rem;display:block}
+    .cal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.8rem}
+    .cal-day{padding:10px 6px;border-radius:6px;text-align:center;cursor:pointer;border:1px solid var(--navy-bdr);transition:all .2s}
+    .cal-day.open:hover,.cal-day.open.picked{border-color:var(--gold);background:var(--gold-pale)}
+    .cal-day.closed{opacity:.28;cursor:default}
+    .cal-day .day-name{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-lt);margin-bottom:4px}
+    .cal-day.open.picked .day-name,.cal-day.open:hover .day-name{color:var(--gold)}
+    .cal-day .day-date{font-size:.8rem;color:var(--white);font-weight:500}
+    .cal-times{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.8rem}
+    .cal-time{padding:7px 14px;border-radius:4px;font-size:.8rem;border:1px solid var(--navy-bdr);color:var(--text-lt);cursor:pointer;transition:all .2s}
+    .cal-time:hover,.cal-time.sel{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
+    .cal-time.sel{font-weight:600}
+    .cal-book-btn{display:block;width:100%;padding:13px;background:var(--gold);color:var(--navy);font-weight:600;font-size:.9rem;border:none;border-radius:6px;cursor:pointer;font-family:var(--f-sans);transition:background .2s;margin-bottom:.8rem}
+    .cal-book-btn:hover{background:var(--gold-lt)}
+    .cal-note{font-size:.72rem;color:var(--text-lt);text-align:center;line-height:1.6}
+
+    #contact{background:var(--navy-mid);border-top:1px solid var(--navy-bdr)}
+    .contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+    .contact-details{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.8rem}
+    .cd-item{display:flex;align-items:flex-start;gap:14px}
+    .cd-icon{width:40px;height:40px;border-radius:8px;border:1px solid rgba(201,168,76,.25);background:var(--gold-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .cd-icon svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .cd-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-lt);margin-bottom:3px}
+    .cd-val{font-size:.95rem;font-weight:500;color:var(--white)}
+    .cd-val a{color:var(--white);text-decoration:none}
+    .cd-val a:hover{color:var(--gold)}
+    .contact-form{display:flex;flex-direction:column;gap:1.1rem}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .fg{display:flex;flex-direction:column;gap:5px}
+    .fg label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-lt)}
+    .fg input,.fg textarea,.fg select{background:var(--navy);border:1px solid var(--navy-bdr);border-radius:6px;padding:11px 14px;font-family:var(--f-sans);font-size:.9rem;color:var(--white);outline:none;transition:border-color .2s;resize:none}
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold)}
+    .fg input::placeholder,.fg textarea::placeholder{color:var(--text-lt);opacity:.5}
+    .fg select{appearance:none;cursor:pointer}
+    .fg select option{background:var(--navy-mid)}
+    .form-submit{display:inline-flex;align-items:center;gap:10px;padding:13px 32px;border-radius:4px;background:var(--gold);color:var(--navy);font-weight:600;font-size:.9rem;font-family:var(--f-sans);border:none;cursor:pointer;transition:background .2s,transform .15s;margin-top:.4rem}
+    .form-submit:hover{background:var(--gold-lt);transform:translateY(-1px)}
+    .form-submit svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+    footer{background:var(--navy);border-top:1px solid var(--navy-bdr);padding:3.5rem 6vw}
+    .footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+    .footer-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:.4rem}
+    .footer-dot{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center}
+    .footer-dot::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold)}
+    .footer-name{font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--white)}
+    .footer-name span{color:var(--gold)}
+    .footer-copy{font-size:.75rem;color:var(--text-lt)}
+    .footer-links{display:flex;gap:2rem;flex-wrap:wrap}
+    .footer-links a{font-size:.78rem;color:var(--text-lt);text-decoration:none;transition:color .2s}
+    .footer-links a:hover{color:var(--gold)}
+    .footer-loc{font-size:.78rem;color:var(--text-lt);display:flex;align-items:center;gap:6px}
+    .footer-loc svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+    @media(max-width:960px){nav ul{display:none}.domains-grid,.how-grid{grid-template-columns:1fr}.coverage-inner,.booking-inner,.contact-inner{grid-template-columns:1fr;gap:3rem}.hero-domains{flex-direction:column;align-items:center;gap:2rem}.hero-domain{border-right:none;border-bottom:1px solid var(--navy-bdr);padding-bottom:2rem;max-width:100%;width:100%}.hero-domain:last-child{border-bottom:none}.form-row{grid-template-columns:1fr}}
+    @media(max-width:600px){.hero-headline{font-size:2.8rem}.hero-actions{flex-direction:column;align-items:center}.cal-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark"><div class="logo-inner-dot"></div></div>
+    <div class="logo-text">KORA <span>TECH</span></div>
+  </a>
+  <ul>
+    <li><a href="#domains">Solutions</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#coverage">Coverage</a></li>
+    <li><a href="#booking">Book a Call</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">Book Consultation</a>
+</nav>
+
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-tag">Nairobi, Kenya &mdash; Smart Telematics</div>
+    <h1 class="hero-headline">Every machine<br/>tells a <em>story.</em><br/>We listen.</h1>
+    <p class="hero-sub">Kora Tech installs and monitors advanced telematics across vehicles, aircraft, and yachts — turning real-time data into safer journeys, smarter insurance, and zero unexpected failures.</p>
+    <div class="hero-actions">
+      <a href="#domains" class="btn-gold">Explore Solutions</a>
+      <a href="#booking" class="btn-ghost">Book a Consultation</a>
+    </div>
+    <div class="hero-domains">
+      <div class="hero-domain">
+        <div class="domain-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="domain-label">Vehicles</div>
+        <div class="domain-sub">Maintenance &amp; usage-based insurance telematics</div>
+      </div>
+      <div class="hero-domain">
+        <div class="domain-icon"><svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+        <div class="domain-label">Aircraft</div>
+        <div class="domain-sub">Predictive maintenance &amp; flight data monitoring</div>
+      </div>
+      <div class="hero-domain">
+        <div class="domain-icon"><svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 6"/><path d="M2 20h20"/></svg></div>
+        <div class="domain-label">Yachts</div>
+        <div class="domain-sub">Marine systems health &amp; voyage monitoring</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="partners">
+  <div class="partners-inner">
+    <div class="partners-label">Trusted partners &amp; sponsors</div>
+    <div class="partners-divider"></div>
+    <div class="partners-logos">
+      <div class="partner-badge">
+        <div class="pbadge-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 01.1 2.18 2 2 0 012.08.01h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7 2 2 0 011.72 2.02z"/></svg></div>
+        <div><div class="pbadge-name">Kenya Airways</div><div class="pbadge-role">Aviation Partner</div></div>
+      </div>
+      <div class="partner-badge">
+        <div class="pbadge-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="pbadge-name">IRA Kenya</div><div class="pbadge-role">Insurance Regulatory Authority</div></div>
+      </div>
+      <div class="partner-badge">
+        <div class="pbadge-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div><div class="pbadge-name">IMO</div><div class="pbadge-role">Int'l Maritime Organization</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="domains" class="section">
+  <div class="domains-header">
+    <div class="sec-label">Our Solutions</div>
+    <h2 class="sec-title">One platform.<br/>Every vessel.</h2>
+    <p class="sec-body">Whether your asset has wheels, wings, or a hull, Kora Tech's telematics suite delivers real-time visibility and actionable intelligence.</p>
+  </div>
+  <div class="domains-grid">
+    <div class="domain-card">
+      <div class="dc-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <h3>Vehicle Telematics</h3>
+      <p>GPS tracking, driver behaviour analytics, and engine diagnostics for commercial fleets — powering fair usage-based insurance and proactive maintenance alerts.</p>
+      <ul class="dc-features">
+        <li>Real-time GPS fleet tracking</li>
+        <li>Driver behaviour scoring (braking, acceleration, cornering)</li>
+        <li>OBD-II engine fault detection</li>
+        <li>Usage-based insurance (UBI) data feeds</li>
+        <li>Mileage, fuel consumption &amp; idle reporting</li>
+        <li>Anti-theft alerts &amp; geofencing</li>
+      </ul>
+    </div>
+    <div class="domain-card">
+      <div class="dc-icon"><svg viewBox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></div>
+      <h3>Aircraft Predictive Maintenance</h3>
+      <p>IoT sensor networks across engine, airframe, and avionics zones stream live health data — enabling AI models to predict component failures hundreds of flight hours in advance.</p>
+      <ul class="dc-features">
+        <li>Engine vibration, temperature &amp; pressure monitoring</li>
+        <li>Remaining Useful Life (RUL) forecasting</li>
+        <li>ACARS &amp; SATCOM data integration</li>
+        <li>Real-time MRO alerting dashboard</li>
+        <li>Blockchain-backed digital maintenance records</li>
+        <li>KCAA &amp; ICAO compliance reporting</li>
+      </ul>
+    </div>
+    <div class="domain-card">
+      <div class="dc-icon"><svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 4-6 4 6"/><path d="M2 20h20"/></svg></div>
+      <h3>Yacht &amp; Marine Telematics</h3>
+      <p>Comprehensive hull, engine, and navigation system monitoring for recreational and commercial vessels across East African and Indian Ocean waters.</p>
+      <ul class="dc-features">
+        <li>Engine &amp; generator health monitoring</li>
+        <li>Bilge water, battery &amp; fuel system alerts</li>
+        <li>AIS vessel tracking &amp; voyage logging</li>
+        <li>Weather overlay &amp; route intelligence</li>
+        <li>Crew safety &amp; MOB detection integration</li>
+        <li>IMO compliance support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section">
+  <div class="how-inner">
+    <div class="sec-label">The Process</div>
+    <h2 class="sec-title">From install to insight</h2>
+    <div class="how-grid">
+      <div class="how-step"><div class="step-n">01</div><h4>Hardware Installation</h4><p>Our certified technicians install purpose-built telematics units on your vehicle, aircraft, or vessel — non-invasive, manufacturer-approved, completed in a single service window.</p></div>
+      <div class="how-step"><div class="step-n">02</div><h4>Live Data Transmission</h4><p>Sensors stream over GSM, SATCOM, or marine VHF to our secure Nairobi-hosted cloud. Every data point is time-stamped, encrypted, and available instantly in your dashboard.</p></div>
+      <div class="how-step"><div class="step-n">03</div><h4>AI Analysis &amp; Alerts</h4><p>Our models run continuously in the background. When patterns suggest an impending failure or policy event, alerts reach your team via mobile, email, or direct system integration.</p></div>
+      <div class="how-step"><div class="step-n">04</div><h4>Reporting &amp; Action</h4><p>Structured reports for insurers, MRO teams, or fleet managers. Maintenance is scheduled before failures occur and every journey is logged immutably.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="coverage" class="section">
+  <div class="coverage-inner">
+    <div>
+      <div class="sec-label">Our Reach</div>
+      <h2 class="sec-title">Headquartered in Nairobi.<br/>Operating across East Africa.</h2>
+      <p class="sec-body">Based in Nairobi, Kenya, Kora Tech serves airlines, insurers, fleet operators, and maritime clients across the East African region — with a growing continental footprint.</p>
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot hq"></div>Headquarters — Nairobi, Kenya (GMT+3)</div>
+        <div class="legend-item"><div class="legend-dot ops"></div>Active operations — Kenya, Tanzania, Uganda, Ethiopia</div>
+        <div class="legend-item"><div class="legend-dot ops"></div>Marine coverage — Indian Ocean &amp; Lake Victoria</div>
+      </div>
+    </div>
+    <div class="map-wrap"><canvas id="map-canvas"></canvas></div>
+  </div>
+</section>
+
+<section id="booking" class="section">
+  <div class="booking-inner">
+    <div class="booking-info">
+      <div class="sec-label">Book a Consultation</div>
+      <h2 class="sec-title">Talk to an engineer,<br/>not a salesperson.</h2>
+      <p class="sec-body">Schedule a free 30-minute consultation. We'll assess your fleet, aircraft, or vessel and recommend the right telematics solution for your needs.</p>
+      <div class="booking-note">
+        <strong>Availability</strong>
+        <p>Tuesday &ndash; Saturday &nbsp;&bull;&nbsp; 08:00 to 18:00 EAT (GMT+3, Nairobi time). Consultations by video or phone call. Closed Sunday &amp; Monday.</p>
+      </div>
+    </div>
+    <div class="calendly-embed">
+      <span class="cal-section-label">Select a day (next 8 days)</span>
+      <div class="cal-grid" id="cal-days"></div>
+      <span class="cal-section-label">Available times — East Africa Time (EAT)</span>
+      <div class="cal-times">
+        <div class="cal-time" onclick="selTime(this)">08:00</div>
+        <div class="cal-time" onclick="selTime(this)">09:00</div>
+        <div class="cal-time" onclick="selTime(this)">10:00</div>
+        <div class="cal-time" onclick="selTime(this)">11:00</div>
+        <div class="cal-time" onclick="selTime(this)">12:00</div>
+        <div class="cal-time" onclick="selTime(this)">14:00</div>
+        <div class="cal-time" onclick="selTime(this)">15:00</div>
+        <div class="cal-time" onclick="selTime(this)">16:00</div>
+        <div class="cal-time" onclick="selTime(this)">17:00</div>
+      </div>
+      <button class="cal-book-btn" onclick="doBook()">Confirm Booking &rarr;</button>
+      <p class="cal-note">Enter your email in the contact form below. Our team will confirm your slot via WhatsApp or email within 2 hours.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="contact-inner">
+    <div>
+      <div class="sec-label">Contact Us</div>
+      <h2 class="sec-title">Let's get your assets connected.</h2>
+      <p class="sec-body">Questions about installation, pricing, or custom integrations? We respond within one business day.</p>
+      <div class="contact-details">
+        <div class="cd-item"><div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 01.1 2.18 2 2 0 012.08.01h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7 2 2 0 011.72 2.02z"/></svg></div><div><div class="cd-label">Phone / WhatsApp</div><div class="cd-val"><a href="tel:+254704906789">+254 704 906 789</a></div></div></div>
+        <div class="cd-item"><div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cd-label">Location</div><div class="cd-val">Nairobi, Kenya (GMT+3 EAT)</div></div></div>
+        <div class="cd-item"><div class="cd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><div><div class="cd-label">Website</div><div class="cd-val"><a href="https://koratech.org" target="_blank">koratech.org</a></div></div></div>
+        <div class="cd-item"><div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cd-label">Email</div><div class="cd-val" style="color:var(--text-lt);font-size:.85rem;font-weight:400">Business email coming soon</div></div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="Jane"/></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Mwangi"/></div>
+      </div>
+      <div class="fg"><label>Organisation</label><input type="text" placeholder="Your company, airline or fleet"/></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="you@company.com" id="contact-email"/></div>
+      <div class="fg"><label>I need telematics for</label>
+        <select><option value="" disabled selected>Select asset type</option><option>Vehicle fleet — usage-based insurance</option><option>Vehicle fleet — maintenance &amp; tracking</option><option>Aircraft — predictive maintenance</option><option>Yacht / Marine vessel</option><option>Multiple asset types</option><option>Other / Not sure yet</option></select>
+      </div>
+      <div class="fg"><label>Message</label><textarea rows="4" placeholder="Tell us about your fleet size, use case, or any specific challenges…"></textarea></div>
+      <button class="form-submit">Send Message <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo-row"><div class="footer-dot"></div><div class="footer-name">KORA <span>TECH</span></div></div>
+      <div class="footer-copy">© 2025 Kora Tech Ltd. All rights reserved. Nairobi, Kenya.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#domains">Solutions</a><a href="#how">Process</a><a href="#coverage">Coverage</a><a href="#booking">Book a Call</a><a href="#contact">Contact</a>
+    </div>
+    <div class="footer-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Nairobi, Kenya &mdash; GMT+3 EAT</div>
+  </div>
+</footer>
+
+<script>
+// ── CALENDAR ───────────────────────────────────────────────
+(function(){
+  const grid=document.getElementById('cal-days');if(!grid)return;
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const today=new Date();
+  for(let i=0;i<8;i++){
+    const d=new Date(today);d.setDate(today.getDate()+i);
+    const dow=d.getDay();
+    const open=dow!==0&&dow!==1;
+    const el=document.createElement('div');
+    el.className='cal-day '+(open?'open':'closed');
+    el.innerHTML=`<div class="day-name">${days[dow]}</div><div class="day-date">${d.getDate()} ${d.toLocaleString('en',{month:'short'})}</div>`;
+    if(open)el.addEventListener('click',function(){document.querySelectorAll('.cal-day').forEach(x=>x.classList.remove('picked'));this.classList.add('picked')});
+    grid.appendChild(el);
+  }
+})();
+function selTime(el){document.querySelectorAll('.cal-time').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
+function doBook(){
+  const t=document.querySelector('.cal-time.sel');
+  const d=document.querySelector('.cal-day.picked .day-date');
+  if(!d){alert('Please select a day first.');return}
+  if(!t){alert('Please select a time slot.');return}
+  alert('Booking request received!\n\nDay: '+d.textContent+'\nTime: '+t.textContent+' EAT\n\nOur team will confirm via WhatsApp (+254 704 906 789) within 2 hours.');
+}
+
+// ── HERO CANVAS — radar sweep ─────────────────────────────
+(function(){
+  const cv=document.getElementById('hero-canvas');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  let W,H,raf,t=0;
+  const rings=Array.from({length:6},(_,i)=>({r:i*160+Math.random()*40}));
+  const nodes=[];
+  function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;nodes.length=0;for(let i=0;i<50;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,lit:0,blink:Math.random()*Math.PI*2})}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2;t+=.007;
+    // rings
+    for(const rg of rings){rg.r+=.8;if(rg.r>Math.max(W,H)*0.8)rg.r=20+Math.random()*60;const fade=1-rg.r/(Math.max(W,H)*.8);ctx.beginPath();ctx.arc(cx,cy,rg.r,0,Math.PI*2);ctx.strokeStyle=`rgba(201,168,76,${Math.max(0,fade*.18)})`;ctx.lineWidth=.7;ctx.stroke()}
+    // sweep
+    const sw=t*.5;
+    for(let i=0;i<55;i++){const ang=sw-i*.018,a=(.55-i/55)*.2;if(a<=0)break;const len=Math.max(W,H);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ang)*len,cy+Math.sin(ang)*len);ctx.strokeStyle=`rgba(201,168,76,${a})`;ctx.lineWidth=1.1;ctx.stroke()}
+    // blips
+    for(const n of nodes){
+      const ang=Math.atan2(n.y-cy,n.x-cx);let diff=Math.abs(((sw%(Math.PI*2))-(ang+Math.PI*3))%(Math.PI*2));if(diff>Math.PI)diff=Math.PI*2-diff;
+      if(diff<.12)n.lit=Math.min(1,(.12-diff)/.12);else n.lit*=.96;
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r*(1+n.lit*2),0,Math.PI*2);ctx.fillStyle=`rgba(201,168,76,${.06+n.lit*.75})`;ctx.fill();
+    }
+    // centre glow
+    const pl=.5+.5*Math.sin(t*3);const g=ctx.createRadialGradient(cx,cy,0,cx,cy,70+pl*25);g.addColorStop(0,`rgba(201,168,76,${.22+pl*.1})`);g.addColorStop(1,'rgba(201,168,76,0)');ctx.beginPath();ctx.arc(cx,cy,70+pl*25,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,4,0,Math.PI*2);ctx.fillStyle='rgba(201,168,76,.95)';ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,1.8,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+    raf=requestAnimationFrame(draw);
+  }
+  resize();draw();window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw()});
+})();
+
+// ── MAP CANVAS ─────────────────────────────────────────────
+(function(){
+  const cv=document.getElementById('map-canvas');if(!cv)return;
+  const ctx=cv.getContext('2d');let W,H,t=0;
+  function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  const africa=[[.50,.02],[.56,.02],[.62,.04],[.68,.05],[.73,.08],[.77,.12],[.80,.16],[.82,.20],[.85,.25],[.87,.32],[.88,.38],[.89,.44],[.88,.50],[.86,.55],[.84,.60],[.82,.65],[.78,.70],[.74,.75],[.68,.80],[.62,.85],[.56,.90],[.50,.94],[.44,.90],[.38,.85],[.32,.80],[.26,.75],[.22,.70],[.18,.65],[.16,.60],[.14,.55],[.12,.50],[.11,.44],[.12,.38],[.13,.32],[.15,.25],[.18,.20],[.22,.15],[.26,.10],[.31,.07],[.37,.04],[.44,.02],[.50,.02]];
+  const cities=[{nx:.64,ny:.50,label:'Nairobi ★',type:'hq',size:7},{nx:.63,ny:.44,label:'Addis Ababa',type:'ops',size:5},{nx:.61,ny:.54,label:'Dar es Salaam',type:'ops',size:5},{nx:.61,ny:.48,label:'Kampala',type:'ops',size:5},{nx:.65,ny:.52,label:'Mombasa',type:'ops',size:5},{nx:.62,ny:.11,label:'Cairo',type:'ops',size:4},{nx:.38,ny:.50,label:'Lagos',type:'exp',size:3}];
+  const hq=cities[0];
+  const routes=cities.slice(1).filter(c=>c.type==='ops').map(c=>({from:hq,to:c,prog:Math.random(),speed:.003+Math.random()*.003}));
+  function draw(){
+    ctx.clearRect(0,0,W,H);const pad=W*.06;
+    const mx=nx=>pad+nx*(W-pad*2),my=ny=>pad+ny*(H-pad*2);
+    ctx.beginPath();africa.forEach(([nx,ny],i)=>i===0?ctx.moveTo(mx(nx),my(ny)):ctx.lineTo(mx(nx),my(ny)));ctx.closePath();
+    ctx.fillStyle='rgba(17,34,56,.95)';ctx.strokeStyle='rgba(30,61,92,.8)';ctx.lineWidth=1;ctx.fill();ctx.stroke();
+    for(const r of routes){const x1=mx(r.from.nx),y1=my(r.from.ny),x2=mx(r.to.nx),y2=my(r.to.ny),cxp=(x1+x2)/2-(y2-y1)*.25,cyp=(y1+y2)/2+(x2-x1)*.1;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cxp,cyp,x2,y2);ctx.strokeStyle='rgba(201,168,76,.14)';ctx.lineWidth=1;ctx.stroke()}
+    for(const r of routes){r.prog+=r.speed;if(r.prog>1)r.prog=0;const x1=mx(r.from.nx),y1=my(r.from.ny),x2=mx(r.to.nx),y2=my(r.to.ny),cxp=(x1+x2)/2-(y2-y1)*.25,cyp=(y1+y2)/2+(x2-x1)*.1,p=r.prog,bx=(1-p)*(1-p)*x1+2*(1-p)*p*cxp+p*p*x2,by=(1-p)*(1-p)*y1+2*(1-p)*p*cyp+p*p*y2;ctx.beginPath();ctx.arc(bx,by,2.2,0,Math.PI*2);ctx.fillStyle='rgba(201,168,76,.9)';ctx.fill()}
+    for(const c of cities){const x=mx(c.nx),y=my(c.ny);if(c.type==='hq'){const b=.4+.6*Math.abs(Math.sin(t*2));ctx.beginPath();ctx.arc(x,y,16*b,0,Math.PI*2);ctx.fillStyle=`rgba(201,168,76,${.18*b})`;ctx.fill()}const col=c.type==='hq'?'#C9A84C':c.type==='ops'?'#4A7FA5':'rgba(74,127,165,.35)';ctx.beginPath();ctx.arc(x,y,c.size,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();ctx.font=`${c.type==='hq'?'600 11':'500 9'}px DM Sans,sans-serif`;ctx.fillStyle=c.type==='hq'?'#E2C478':'rgba(122,154,184,.8)';ctx.textAlign='left';ctx.fillText(c.label,x+c.size+4,y+4)}
+    t+=.02;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
